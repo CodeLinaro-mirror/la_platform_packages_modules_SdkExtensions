@@ -26,15 +26,12 @@ public class Test {
 
     public void publicMethod() {}
 
-    /** @hide */
     @SystemApi
     public void systemApiMethod() {}
 
-    /** @hide */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public void moduleLibsApiMethod() {}
 
-    /** @hide */
     @TestApi
     public void testApiMethod() {}
 
@@ -43,15 +40,12 @@ public class Test {
 
     public static void staticPublicMethod() {}
 
-    /** @hide */
     @SystemApi
     public static void staticSystemApiMethod() {}
 
-    /** @hide */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public static void staticModuleLibsApiMethod() {}
 
-    /** @hide */
     @TestApi
     public static void staticTestApiMethod() {}
 
