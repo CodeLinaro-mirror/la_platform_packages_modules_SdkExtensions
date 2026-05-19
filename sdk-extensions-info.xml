@@ -319,6 +319,18 @@
       jar="framework-mediaprovider"
       pattern="android.provider.MediaStore.Images.ImageColumns.HAS_GAIN_MAP"
       sdks="U-ext,V-ext,B-ext,C-ext" />
+  <symbol
+    jar="framework-mediaprovider"
+    pattern="android.provider.MediaStore.DeletedFiles"
+    sdks="S-ext,T-ext,U-ext,V-ext,B-ext,C-ext" />
+  <symbol
+    jar="framework-mediaprovider"
+    pattern="android.provider.MediaStore.DeletedFiles.DeletedFilesColumns"
+    sdks="S-ext,T-ext,U-ext,V-ext,B-ext,C-ext" />
+  <symbol
+    jar="framework-mediaprovider"
+    pattern="android.provider.MediaStore.queryDeletedFiles"
+    sdks="S-ext,T-ext,U-ext,V-ext,B-ext,C-ext" />
 
    <!-- PHOTOPICKER -->
    <symbol
