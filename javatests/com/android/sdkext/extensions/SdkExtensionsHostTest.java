@@ -33,6 +33,8 @@ import com.android.tradefed.device.ITestDevice.ApexInfo;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import com.android.tradefed.testtype.junit4.BaseHostJUnit4Test;
 import com.android.tradefed.util.CommandResult;
+import com.android.tradefed.log.LogUtil.CLog;
+import com.android.tradefed.util.RunUtil;
 
 import org.junit.After;
 import org.junit.Before;
@@ -320,5 +322,18 @@ public class SdkExtensionsHostTest extends BaseHostJUnit4Test {
         getDevice().reboot();
         boolean success = getDevice().waitForBootComplete(BOOT_COMPLETE_TIMEOUT.toMillis());
         assertWithMessage("Device didn't boot in %s", BOOT_COMPLETE_TIMEOUT).that(success).isTrue();
+
+        // Wait for activity service to be available
+        long startTime = System.currentTimeMillis();
+        while (System.currentTimeMillis() - startTime < 30000) { // Wait up to 30 seconds
+            CommandResult res = getDevice().executeShellV2Command("cmd activity get-config");
+            if (res.getExitCode() == 0) {
+                break;
+            }
+            if (!res.getStderr().contains("Can't find service: activity")) {
+                break; // Some other error, break and let subsequent commands fail if needed
+            }
+            RunUtil.getDefault().sleep(1000);
+        }
     }
 }
