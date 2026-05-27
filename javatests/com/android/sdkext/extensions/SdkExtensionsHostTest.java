@@ -320,20 +320,8 @@ public class SdkExtensionsHostTest extends BaseHostJUnit4Test {
 
     private void reboot() throws Exception {
         getDevice().reboot();
-        boolean success = getDevice().waitForBootComplete(BOOT_COMPLETE_TIMEOUT.toMillis());
-        assertWithMessage("Device didn't boot in %s", BOOT_COMPLETE_TIMEOUT).that(success).isTrue();
-
-        // Wait for activity service to be available
-        long startTime = System.currentTimeMillis();
-        while (System.currentTimeMillis() - startTime < 30000) { // Wait up to 30 seconds
-            CommandResult res = getDevice().executeShellV2Command("cmd activity get-config");
-            if (res.getExitCode() == 0) {
-                break;
-            }
-            if (!res.getStderr().contains("Can't find service: activity")) {
-                break; // Some other error, break and let subsequent commands fail if needed
-            }
-            RunUtil.getDefault().sleep(1000);
-        }
+        boolean success = getDevice().waitForDeviceAvailable(BOOT_COMPLETE_TIMEOUT.toMillis());
+        assertWithMessage("Device not available in %s", BOOT_COMPLETE_TIMEOUT)
+                .that(success).isTrue();
     }
 }
