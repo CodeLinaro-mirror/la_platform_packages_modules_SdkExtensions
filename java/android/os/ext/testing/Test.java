@@ -16,6 +16,7 @@
 
 package android.os.ext.testing;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.annotation.TestApi;
 
@@ -35,7 +36,7 @@ public class Test {
     @TestApi
     public void testApiMethod() {}
 
-    /** @hide */
+    @Hide
     public void hiddenMethod() {}
 
     public static void staticPublicMethod() {}
@@ -49,6 +50,6 @@ public class Test {
     @TestApi
     public static void staticTestApiMethod() {}
 
-    /** @hide */
+    @Hide
     public static void staticHiddenMethod() {}
 }

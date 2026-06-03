@@ -16,6 +16,7 @@
 
 package android.os.ext;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.os.Build.VERSION_CODES;
@@ -89,9 +90,8 @@ public class SdkExtensions {
 
     /**
      * Values suitable as parameters for {@link #getExtensionVersion(int)}.
-     *
-     * @hide
      */
+    @Hide
     @IntDef(
             value = {
                 VERSION_CODES.R,
