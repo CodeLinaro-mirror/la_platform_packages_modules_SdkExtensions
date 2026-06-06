@@ -16,6 +16,7 @@
 
 package android.os.ext.testing;
 
+import android.annotation.Hide;
 import android.annotation.SystemApi;
 import android.annotation.TestApi;
 
@@ -26,35 +27,29 @@ public class Test {
 
     public void publicMethod() {}
 
-    /** @hide */
     @SystemApi
     public void systemApiMethod() {}
 
-    /** @hide */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public void moduleLibsApiMethod() {}
 
-    /** @hide */
     @TestApi
     public void testApiMethod() {}
 
-    /** @hide */
+    @Hide
     public void hiddenMethod() {}
 
     public static void staticPublicMethod() {}
 
-    /** @hide */
     @SystemApi
     public static void staticSystemApiMethod() {}
 
-    /** @hide */
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public static void staticModuleLibsApiMethod() {}
 
-    /** @hide */
     @TestApi
     public static void staticTestApiMethod() {}
 
-    /** @hide */
+    @Hide
     public static void staticHiddenMethod() {}
 }

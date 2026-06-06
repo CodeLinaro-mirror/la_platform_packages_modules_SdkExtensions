@@ -33,6 +33,8 @@ import com.android.tradefed.device.ITestDevice.ApexInfo;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import com.android.tradefed.testtype.junit4.BaseHostJUnit4Test;
 import com.android.tradefed.util.CommandResult;
+import com.android.tradefed.log.LogUtil.CLog;
+import com.android.tradefed.util.RunUtil;
 
 import org.junit.After;
 import org.junit.Before;
@@ -318,7 +320,8 @@ public class SdkExtensionsHostTest extends BaseHostJUnit4Test {
 
     private void reboot() throws Exception {
         getDevice().reboot();
-        boolean success = getDevice().waitForBootComplete(BOOT_COMPLETE_TIMEOUT.toMillis());
-        assertWithMessage("Device didn't boot in %s", BOOT_COMPLETE_TIMEOUT).that(success).isTrue();
+        boolean success = getDevice().waitForDeviceAvailable(BOOT_COMPLETE_TIMEOUT.toMillis());
+        assertWithMessage("Device not available in %s", BOOT_COMPLETE_TIMEOUT)
+                .that(success).isTrue();
     }
 }

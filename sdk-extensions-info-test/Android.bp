@@ -7,8 +7,11 @@ rust_test_host {
     edition: "2021",
     clippy_lints: "android",
     lints: "android",
+    crate_root: "test.rs",
     srcs: [
         "test.rs",
+        "testdata/*.xml",
+        ":sdk-extensions-info",
     ],
     rustlibs: [
         "libanyhow",
@@ -16,4 +19,5 @@ rust_test_host {
         "libxml_rust",
     ],
     test_suites: ["general-tests"],
+    use_expansive_default_srcs: false,
 }

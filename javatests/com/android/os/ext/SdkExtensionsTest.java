@@ -18,6 +18,7 @@ package com.android.os.ext;
 
 import static android.os.Build.VERSION_CODES;
 import static android.os.Build.VERSION_CODES.BAKLAVA;
+import static android.os.Build.VERSION_CODES.CINNAMON_BUN;
 import static android.os.Build.VERSION_CODES.R;
 import static android.os.Build.VERSION_CODES.S;
 import static android.os.Build.VERSION_CODES.TIRAMISU;
@@ -191,7 +192,15 @@ public class SdkExtensionsTest {
     @Test
     public void testZeroValues() throws Exception {
         Set<Integer> assignedCodes =
-                Set.of(R, S, TIRAMISU, UPSIDE_DOWN_CAKE, VANILLA_ICE_CREAM, BAKLAVA, AD_SERVICES);
+                Set.of(
+                        R,
+                        S,
+                        TIRAMISU,
+                        UPSIDE_DOWN_CAKE,
+                        VANILLA_ICE_CREAM,
+                        BAKLAVA,
+                        CINNAMON_BUN,
+                        AD_SERVICES);
         for (int sdk = VERSION_CODES.R; sdk <= 1_000_000; sdk++) {
             if (assignedCodes.contains(sdk)) {
                 continue;
@@ -223,6 +232,9 @@ public class SdkExtensionsTest {
         }
         if (SdkLevel.isAtLeastB()) {
             expectedKeys.add(BAKLAVA);
+        }
+        if (SdkLevel.isAtLeastC()) {
+            expectedKeys.add(CINNAMON_BUN);
         }
         Set<Integer> actualKeys = SdkExtensions.getAllExtensionVersions().keySet();
         assertWithHeader().that(actualKeys).containsExactlyElementsIn(expectedKeys);
@@ -265,7 +277,18 @@ public class SdkExtensionsTest {
     }
 
     @Test
+    public void testExtensionC() throws Exception {
+        Expectation expectation = dessertExpectation(SdkLevel.isAtLeastC());
+        assertVersion(expectation, CINNAMON_BUN, "c");
+    }
+
+    @Test
     public void testExtensionAdServices() throws Exception {
+        int adServicesVersion = SdkExtensions.getExtensionVersion(AD_SERVICES);
+        if (adServicesVersion >= 20) {
+            // AD_SERVICES was discontinued after version 20
+            return;
+        }
         // Go trains do not ship the latest versions of AdServices, though they should. Temporarily
         // accept AT_LEAST_BASE of AdServices until the Go train situation has been resolved, then
         // revert back to expecting MISSING (before T) or CURRENT (on T+).
