@@ -21,7 +21,11 @@ filegroup {
     name: "framework-sdkextensions-sources",
     defaults: ["framework-sources-module-defaults"],
     srcs: ["SdkExtensions.java"],
-    visibility: ["//packages/modules/SdkExtensions:__subpackages__"],
+    visibility: [
+        // To help detect AIDL stub calls -> API impls call in xTS tests.
+        "//cts/tools/shell-api-extractor",
+        "//packages/modules/SdkExtensions:__subpackages__",
+    ],
 }
 
 filegroup {
