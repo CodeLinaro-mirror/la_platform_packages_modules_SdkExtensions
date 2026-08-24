@@ -38,11 +38,15 @@
 #else
 
 #define __ANDROID_API_R__ 30
+#ifdef ANDROID_HOST_MUSL
+#include <sys/mman.h>
+#else
 #define __NR_memfd_create 319
 
 int memfd_create(const char* name, unsigned int flags) {
   return syscall(__NR_memfd_create, name, flags);
 }
+#endif
 #endif
 
 namespace android {
